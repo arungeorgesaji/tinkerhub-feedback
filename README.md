@@ -33,21 +33,21 @@ For more information, see [Net Promoter Score](https://en.wikipedia.org/wiki/Net
 
 ## Calculating NPS
 
-**Feedback spreadsheet:** [Google Sheets](https://docs.google.com/spreadsheets/d/1U5WiOuuEnbDnA6_uYY0E_NeYk3sj2cjxb1z1Q_-_-RA/edit?gid=0#gid=0)
+**Feedback spreadsheet:** [Google Sheets](https://docs.google.com/spreadsheets/d/1u5wiouuenbdna6_uyy0e_neyk3sj2cjxb1z1q_-_-ra/edit?usp=sharing)
 
-The spreadsheet stores:
+The spreadsheet has two sheets: 
 
-- **Column C:** Recommendation score (1–10).
-- **Column H:** Event ID.
+- **feedback:** Contains feedback generated from fillout 
+- **nps:** Contains NPS score of events. If an event is not present, please add it using the NPS formula. 
 
 To calculate the NPS for a particular event, replace `"event_id"` in the following formula with the corresponding event ID and paste it into an empty cell.
 
 ```excel
 =LET(
   event_id, "event_id",
-  promoters, COUNTIFS(H:H,event_id,C:C,">=9",C:C,"<=10"),
-  detractors, COUNTIFS(H:H,event_id,C:C,">=1",C:C,"<=6"),
-  total, COUNTIFS(H:H,event_id,C:C,">=1",C:C,"<=10"),
+  promoters, COUNTIFS(feedback!H:H,event_id,feedback!C:C,">=9",feedback!C:C,"<=10"),
+  detractors, COUNTIFS(feedback!H:H,event_id,feedback!C:C,">=1",feedback!C:C,"<=6"),
+  total, COUNTIFS(feedback!H:H,event_id,feedback!C:C,">=1",feedback!C:C,"<=10"),
   IF(total=0,"No responses",100*(promoters-detractors)/total)
 )
 ```
