@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Feedback</title>
+</head>
+<body>
+    <script>
+        const event = window.location.pathname
+            .split("/")
+            .filter(Boolean)[0];
+
+        const form = "https://forms.fillout.com/t/mDYbnPiqVyus";
+
+        if (event) {
+            window.location.replace(
+                `${form}?event_id=${encodeURIComponent(event)}`
+            );
+        } else {
+            document.body.innerText = "No event specified.";
+        }
+    </script>
+</body>
+</html>
