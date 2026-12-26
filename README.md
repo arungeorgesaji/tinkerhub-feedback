@@ -23,9 +23,7 @@ Participants are categorised into three groups:
 
 NPS is calculated using the following formula:
 
-\[
-NPS=\frac{\text{Promoters}-\text{Detractors}}{\text{Total responses}}\times100
-\]
+NPS = ((Promoters - Detractors) / Total responses) × 100
 
 The score ranges from −100 to +100.
 
